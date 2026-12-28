@@ -1,0 +1,43 @@
+{
+  "eos_id": "eos2ta5",
+  "slug": "cardiotoxnet-herg",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "11,358 of the authors' 12,620 compounds. The other 1,262 (validation_cardio_tox_data.csv) are in no gradient step, going by the checkpoints. The paper's 70/10/10/10 split does not match the shipped weights: the base networks were fitted on 10,222 rows.",
+  "licence_note": "The DeepHIT authors compiled the structures and labels from BindingDB, ChEMBL and three published hERG sets; Karim et al. released the table in the CardioTox repository, which has no licence file.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 11358,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "herg_inhibition",
+      "status": "extracted",
+      "file": "data/herg_inhibition.csv",
+      "n_rows": 11358,
+      "n_positives": 5996,
+      "label_type": "binary",
+      "label_rule": "1 = hERG blocker, IC50 < 10 uM; 0 = non-blocker, IC50 >= 10 uM",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/Abdulk084/CardioTox/blob/6096ef004016f82a64df99e5df8c1133d7092550/data/train_validation_cardio_tox_data.tar.xz",
+      "source_key": "train_validation_cardio_tox_data.csv, columns smiles and ACTIVITY, without the rows of data/validation_cardio_tox_data.csv",
+      "dataset_url": "https://doi.org/10.1186/s13321-021-00541-z",
+      "data_license": "CC-BY-SA-3.0 AND CC-BY-3.0 AND NOASSERTION",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about ; BindingDB terms ; three literature supplements with none",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "Paper (Data preparation, Table 1, Availability of data) for the source and the cut. The descriptor scaler in the checkpoints has n_samples_seen_ 10,222, and its 995 means equal those of the table without the rows of valid_ and validation_cardio_tox_data.csv. Optimiser steps in the checkpoints: 320 per epoch in the base networks, 36 in the stacking network (1,136 rows). The model checkpoints are identical to the authors'.",
+      "note": "Four base networks (ECFP2 and PubChem fingerprints, 995 Mordred descriptors, SMILES tokens, Morgan bit positions) and a network that combines them. The base networks were fitted on 10,222 rows. The combining network was fitted on the 1,136 rows of data/valid_cardio_tox_data.csv, which by its name also served to select the base networks. Both sets are in this file. Not in this file: the 1,262 rows of data/validation_cardio_tox_data.csv, and the authors' three external test sets (external_test_set_pos.csv 44, external_test_set_neg.csv 41, external_test_set_new.csv 740 compounds), which share no SMILES with the table."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
